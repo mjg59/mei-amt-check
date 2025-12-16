@@ -115,7 +115,7 @@ static bool mei_init(struct mei *me, const uuid_le *guid,
 	int result;
 	struct mei_client *cl;
 	struct mei_connect_client_data data;
-	char *errmsg;
+	const char *errmsg;
 
 	me->verbose = verbose;
 
@@ -163,7 +163,7 @@ err:
 }
 
 static ssize_t mei_recv_msg(struct mei *me, unsigned char *buffer,
-			ssize_t len, unsigned long timeout)
+			ssize_t len)
 {
 	ssize_t rc;
 
@@ -424,7 +424,7 @@ static uint32_t amt_host_if_call(struct amt_host_if *acmd,
 	if (written != command_sz)
 		return AMT_STATUS_INTERNAL_ERROR;
 
-	out_buf_sz = mei_recv_msg(&acmd->mei_cl, *read_buf, in_buf_sz, 2000);
+	out_buf_sz = mei_recv_msg(&acmd->mei_cl, *read_buf, in_buf_sz);
 	if (out_buf_sz <= 0)
 		return AMT_STATUS_HOST_IF_EMPTY_RESPONSE;
 
