@@ -115,7 +115,7 @@ static bool mei_init(struct mei *me, const uuid_le *guid,
 	int result;
 	struct mei_client *cl;
 	struct mei_connect_client_data data;
-	char *errmsg;
+	const char *errmsg;
 
 	me->verbose = verbose;
 
